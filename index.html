@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CarbonFlow</title>
+<meta charset="UTF-8">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f7f8;
+max-width:900px;
+margin:auto;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:10px;
+}
+
+button{
+padding:12px;
+background:#2a9d8f;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>CarbonFlow Prototype</h1>
+
+<div class="card">
+
+<label>Distance transport (km)</label>
+<input id="distance" type="number">
+
+<label>Poids transport (kg)</label>
+<input id="weight" type="number">
+
+<button onclick="calc()">Calculer CO₂</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+function calc(){
+
+let d=document.getElementById("distance").value
+let w=document.getElementById("weight").value
+
+let co2=d*w*0.12
+
+document.getElementById("result").innerHTML="CO₂ estimé : "+co2+" kg"
+
+}
+
+</script>
+
+</body>
+</html>
